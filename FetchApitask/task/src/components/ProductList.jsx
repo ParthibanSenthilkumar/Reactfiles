@@ -1,14 +1,14 @@
 import React, { useEffect, useState  } from "react";
 import { Card, Container, Row, Col,Button } from "react-bootstrap";
 import { successToast } from "./Toaster";
-// import {useNavigate} from 'react-router-dom';
-
+import {useNavigate} from 'react-router-dom';
 
 const ProductList = () => {
 const [products, setProducts] = useState([]);
 const [iserror, seterror] = useState(null);
 
-// const navigate = useNavigate()
+
+ const navigate = useNavigate()
 
   useEffect(() => {
     const fetchData = async () => {
@@ -27,9 +27,11 @@ const [iserror, seterror] = useState(null);
     fetchData();
   }, []);
 
+
+
   return (
     <Container>
-      <Row>
+      <Row className="mt-5">
         {iserror && <p>{iserror}</p>}
 
         {products.map((product) => (
@@ -39,7 +41,7 @@ const [iserror, seterror] = useState(null);
               <Card.Body>
                 <Card.Title>{product.title}</Card.Title>
                 <Card.Text>{product.description}</Card.Text>
-                 {/* <Button onClick={()=>navigate(`/productItem`)}>View</Button>  */}
+                  <Button onClick={()=>navigate(`/productItem/${product.id}`)}>View</Button>
               </Card.Body>
             </Card>
           </Col>

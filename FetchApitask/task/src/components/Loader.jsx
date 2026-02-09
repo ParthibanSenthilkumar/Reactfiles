@@ -12,7 +12,6 @@ const Loader = () => {
             loading
             size={150}
         />
-        <h2>Welcome To Our Shop</h2> 
     </div>
 
     </>

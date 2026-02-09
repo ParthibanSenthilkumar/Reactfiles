@@ -2,34 +2,36 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
-import Loader from './components/Loader'
 import Header from './components/Header'
 import ProductList from './components/ProductList'
 import ProductItem from './components/ProductItem'
 import Toaster from './components/Toaster'
 import {BrowserRouter,Routes,Route} from 'react-router-dom'
+import Loader from './components/Loader'
 
 function App() {
+  const [appLoading, setAppLoading] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setAppLoading(false);
+    }, 2000); 
+    return () => clearTimeout(timer);
+  }, []);
 
-let [isloading,setLoading]=useState(true)
-
-useEffect(()=>{
-  setTimeout(()=>{
-    setLoading(false)
-  },3000)
-},[])
+  if (appLoading) {
+    return <Loader />;
+  }
 
   return (
     <>
     <BrowserRouter>
-          <Header />
-    
+     <Header />
+
      <Toaster /> 
-      {isloading ? <Loader />
-      :<Routes>
+      <Routes>
           <Route path='/' element={<ProductList />} />
-          <Route path='/productItem' element={<ProductItem />} />
-        </Routes>}
+          <Route path='/productItem/:id' element={<ProductItem />} />
+        </Routes>
       </BrowserRouter>
     </>
   )
